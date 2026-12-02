@@ -2,6 +2,8 @@
 
 clockmend compares two recordings of the same period, works out how far apart their clocks were, and puts both on one clock.
 
+In technical terms: timestamp offset and clock drift between two data logs (for example a historian export and a PLC log), estimated by cross-correlation, with a time-aligned copy of the second log.
+
 ## The problem, explained simply
 
 Two people film the same goal on their phones, and afterwards the two videos disagree by a few seconds about when it happened, because no two clocks are set exactly alike. A plant has dozens of clocks: in the controller, in the data archive, in the alarm system. One is three minutes behind, another has been an hour off since the clocks changed in spring, a third loses a little every day. After an incident people lay the records side by side to see what happened first, and with clocks that disagree the order comes out wrong: an effect appears before its cause, and the investigation goes in circles. clockmend takes two records of the same period, finds in the data itself the movements that both systems saw, measures the gap between the clocks and how it grows, and writes a corrected copy of the second file on the first file's clock.
